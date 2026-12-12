@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sawasdee Bus | Booking Prototype</title>
+<style>
+:root{--navy:#102b4e;--blue:#1769aa;--sky:#eaf4fb;--gold:#e8b85b;--ink:#172b42;--muted:#718096;--line:#e5edf4;--green:#169b72;--red:#df6262}
+*{box-sizing:border-box} body{margin:0;background:#e9eef3;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink)}
+.shell{width:min(100%,430px);min-height:100vh;margin:auto;background:#f7f9fc;position:relative;overflow:hidden;box-shadow:0 0 35px #102b4e18;padding-bottom:82px}
+.top{background:linear-gradient(145deg,#0d2543,#174c7b);color:white;padding:22px 22px 26px;border-radius:0 0 28px 28px;position:relative}
+.topbar{display:flex;align-items:center;justify-content:space-between;font-size:13px;opacity:.9}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:17px}.logo{width:35px;height:35px;border-radius:12px;background:#ffffff20;display:grid;place-items:center;font-size:20px}
+.hero{margin-top:24px}.eyebrow{font-size:11px;letter-spacing:1.6px;color:#bcd6eb;font-weight:700}.hero h1{font-size:27px;line-height:1.25;margin:7px 0 8px}.hero p{margin:0;color:#d2e3f1;font-size:13px}
+.content{padding:18px 18px 8px}.section-head{display:flex;justify-content:space-between;align-items:center;margin:20px 2px 12px}.section-head h2{font-size:16px;margin:0}.section-head small{color:var(--blue);font-size:12px}
+.quick{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin-top:-2px}.quick button{border:1px solid var(--line);background:white;border-radius:16px;padding:14px 5px;color:var(--ink);font-size:12px;font-weight:650;box-shadow:0 5px 15px #1d42610a}.quick b{display:block;font-size:23px;margin-bottom:5px}
+.booking-card{background:white;border:1px solid var(--line);border-radius:20px;padding:16px;box-shadow:0 8px 25px #173b5b0b}
+.field-label{font-size:11px;color:var(--muted);font-weight:700;margin-bottom:7px}.route-row{display:grid;grid-template-columns:1fr 34px 1fr;align-items:center;gap:8px}.route-box{background:#f5f8fb;border-radius:13px;padding:11px}.route-box strong{display:block;font-size:15px}.route-box small{color:var(--muted);font-size:10px}.swap{border:0;background:var(--sky);color:var(--blue);border-radius:50%;width:34px;height:34px;font-size:17px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:13px}.inputbox{background:#f5f8fb;border-radius:12px;padding:10px 12px}.inputbox label{display:block;font-size:10px;color:var(--muted)}.inputbox select,.inputbox input{width:100%;border:0;background:transparent;font:600 13px system-ui;color:var(--ink);outline:none;margin-top:4px}
+.primary{border:0;background:var(--blue);color:white;font-weight:750;border-radius:13px;padding:14px 16px;width:100%;font-size:14px;box-shadow:0 7px 15px #1769aa2b;margin-top:14px;cursor:pointer}
+.secondary{border:1px solid var(--line);background:white;color:var(--navy);border-radius:12px;padding:11px 14px;font-weight:700;cursor:pointer}
+.promo{background:linear-gradient(110deg,#e8f3fb,#f7fbff);border:1px solid #d9e9f5;border-radius:18px;padding:15px;display:flex;align-items:center;justify-content:space-between;margin-top:17px}.promo strong{font-size:14px}.promo p{font-size:11px;color:var(--muted);margin:4px 0 0}.promo span{font-size:30px}
+.trip{background:white;border:1px solid var(--line);border-radius:17px;padding:14px;margin-bottom:10px;cursor:pointer}.trip.selected{border:2px solid var(--blue);background:#f5faff}.trip-top{display:flex;justify-content:space-between;align-items:center}.pill{background:#e8f5ef;color:#13845f;border-radius:20px;padding:4px 9px;font-size:10px;font-weight:750}.trip h3{font-size:16px;margin:9px 0 3px}.trip p{font-size:11px;color:var(--muted);margin:0}.price{font-size:17px;font-weight:800;color:var(--navy)}.seat-legend{display:flex;gap:12px;flex-wrap:wrap;font-size:10px;color:var(--muted);margin:12px 0}.dot{display:inline-block;width:9px;height:9px;border-radius:3px;margin-right:4px;background:#dfe7ef}.dot.free{background:white;border:1px solid #9bb2c6}.dot.chosen{background:var(--blue)}.dot.sold{background:#cbd5df}
+.deck{background:white;border:1px solid var(--line);border-radius:18px;padding:14px;margin-bottom:12px}.deck-title{display:flex;justify-content:space-between;font-size:13px;font-weight:800;margin-bottom:12px}.seat-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;max-width:270px;margin:auto}.seat{height:38px;border:1px solid #b9cad8;border-radius:9px 9px 6px 6px;background:white;color:#36536d;font-size:11px;font-weight:750;cursor:pointer}.seat.aisle{visibility:hidden}.seat.sold{background:#d9e0e7;border-color:#d9e0e7;color:#82909d;cursor:not-allowed}.seat.active{background:var(--blue);border-color:var(--blue);color:white}.driver{font-size:10px;color:#8293a3;text-align:right;margin-bottom:9px}
+.summary{background:#f2f7fb;border-radius:14px;padding:13px;font-size:12px;line-height:1.8}.summary strong{color:var(--navy)}
+.ticket{background:white;border:1px solid var(--line);border-radius:20px;overflow:hidden}.ticket-head{background:linear-gradient(135deg,#102b4e,#1b6095);color:white;padding:18px}.ticket-head small{color:#c5d9e9}.ticket-head h2{margin:5px 0;font-size:20px}.ticket-body{padding:17px}.ticket-route{display:flex;justify-content:space-between;align-items:center;margin:14px 0}.ticket-route strong{font-size:19px}.ticket-route span{font-size:11px;color:var(--muted)}.qr{width:126px;height:126px;margin:14px auto;background:repeating-conic-gradient(#142b42 0 25%,white 0 50%) 50%/12px 12px;position:relative;border:8px solid white;outline:1px solid var(--line)}.qr:after{content:"SB";position:absolute;inset:38px;background:white;display:grid;place-items:center;font-weight:900;color:var(--navy);font-size:17px}
+.page{display:none}.page.active{display:block}.back{border:0;background:transparent;color:white;font-size:13px;padding:0;cursor:pointer}.subhead{display:flex;align-items:center;gap:12px;margin-bottom:16px}.subhead h2{font-size:19px;margin:0}.subhead p{font-size:11px;color:var(--muted);margin:3px 0 0}
+.bottom{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:min(100%,430px);height:72px;background:#fff;border-top:1px solid var(--line);display:flex;justify-content:space-around;align-items:center;z-index:5}.bottom button{border:0;background:none;color:#8795a4;font-size:10px;display:grid;gap:4px;justify-items:center;cursor:pointer}.bottom button b{font-size:20px}.bottom button.on{color:var(--blue);font-weight:800}
+.notice{font-size:11px;color:var(--muted);line-height:1.5;margin:10px 2px}.hide{display:none!important}
+@media(min-width:600px){body{padding:20px 0}.shell{min-height:calc(100vh - 40px);border-radius:28px}.bottom{bottom:20px;border-radius:0 0 28px 28px}}
+</style>
+</head>
+<body>
+<div class="shell">
+  <div id="home" class="page active">
+    <header class="top">
+      <div class="topbar"><div class="brand"><div class="logo">🚌</div> SAWASDEE BUS</div><span>บริการทุกวัน · 08:00–20:00</span></div>
+      <div class="hero"><div class="eyebrow">TRAVEL WITH COMFORT</div><h1>เดินทางไกล<br>ให้เป็นเรื่องง่าย</h1><p>จองตั๋วภูเก็ต – พัทยา ได้สะดวกผ่าน LINE</p></div>
+    </header>
+    <main class="content">
+      <div class="section-head"><h2>จองตั๋วโดยสาร</h2><small>ง่าย ๆ ในไม่กี่ขั้นตอน</small></div>
+      <div class="booking-card">
+        <div class="field-label">เส้นทางการเดินทาง</div>
+        <div class="route-row">
+          <div class="route-box"><small>ต้นทาง</small><strong id="fromText">ภูเก็ต</strong></div>
+          <button class="swap" onclick="swapRoute()">⇄</button>
+          <div class="route-box"><small>ปลายทาง</small><strong id="toText">พัทยา</strong></div>
+        </div>
+        <div class="two">
+          <div class="inputbox"><label>วันเดินทาง</label><input id="travelDate" type="date"></div>
+          <div class="inputbox"><label>ผู้โดยสาร</label><select id="passengers"><option>1 คน</option><option>2 คน</option><option>3 คน</option><option>4 คน</option></select></div>
+        </div>
+        <button class="primary" onclick="goSchedule()">ค้นหารอบรถ →</button>
+      </div>
+      <div class="section-head"><h2>บริการของเรา</h2><small>ดูทั้งหมด</small></div>
+      <div class="quick">
+        <button onclick="showPage('schedule')"><b>🎫</b>จองตั๋ว</button>
+        <button onclick="showPage('ticket')"><b>▣</b>ตั๋วของฉัน</button>
+        <button onclick="showPage('help')"><b>☎</b>ติดต่อเรา</button>
+      </div>
+      <div class="promo"><div><strong>เดินทางอย่างมั่นใจ</strong><p>รถปรับอากาศ 2 ชั้น พร้อมที่นั่งให้เลือก</p></div><span>✦</span></div>
+      <div class="section-head"><h2>เส้นทางยอดนิยม</h2><small>สาย 777</small></div>
+      <div class="trip" onclick="goSchedule()"><div class="trip-top"><span class="pill">ทุกวัน · 15:00 น.</span><span class="price">เริ่ม ฿966</span></div><h3>ภูเก็ต <span style="color:#8ba0b3">→</span> พัทยา</h3><p>รถโดยสารปรับอากาศ · VIP และ ป.1</p></div>
+    </main>
+  </div>
+
+  <div id="schedule" class="page">
+    <header class="top"><div class="topbar"><button class="back" onclick="showPage('home')">‹ กลับ</button><span>ขั้นตอน 1 จาก 4</span></div><div class="hero"><div class="eyebrow">CHOOSE YOUR TRIP</div><h1>เลือกรอบเดินทาง</h1><p id="scheduleDate">ภูเก็ต → พัทยา</p></div></header>
+    <main class="content">
+      <div class="section-head"><h2>รอบรถที่ให้บริการ</h2><small>สาย 777</small></div>
+      <div class="trip selected" onclick="selectTrip(this,'VIP')"><div class="trip-top"><span class="pill">แนะนำ</span><span class="price">฿1,288</span></div><h3>15:00 <span style="color:#9aabba">→</span> ถึงปลายทาง</h3><p>VIP · 6 ที่นั่งทั้งหมด · เหลือ 3 ที่นั่ง</p></div>
+      <div class="trip" onclick="selectTrip(this,'ป.1')"><div class="trip-top"><span class="pill">คุ้มค่า</span><span class="price">฿966</span></div><h3>15:00 <span style="color:#9aabba">→</span> ถึงปลายทาง</h3><p>ปรับอากาศชั้น 1 · 36 ที่นั่งทั้งหมด · เหลือ 18 ที่นั่ง</p></div>
+      <p class="notice">* เวลาเดินทางและจำนวนที่นั่งเป็นข้อมูลตัวอย่างสำหรับต้นแบบ</p>
+      <button class="primary" onclick="showPage('seats')">เลือกที่นั่ง →</button>
+    </main>
+  </div>
+
+  <div id="seats" class="page">
+    <header class="top"><div class="topbar"><button class="back" onclick="showPage('schedule')">‹ กลับ</button><span>ขั้นตอน 2 จาก 4</span></div><div class="hero"><div class="eyebrow">PICK YOUR SEAT</div><h1>เลือกที่นั่งของคุณ</h1><p>แตะที่นั่งว่างเพื่อเลือกได้เลย</p></div></header>
+    <main class="content">
+      <div class="seat-legend"><span><i class="dot free"></i>ว่าง</span><span><i class="dot chosen"></i>ที่เลือก</span><span><i class="dot sold"></i>ไม่ว่าง</span></div>
+      <div class="deck"><div class="deck-title"><span>ชั้น 1 · VIP</span><span>6 ที่นั่ง</span></div><div class="driver">ด้านหน้ารถ · คนขับ</div><div class="seat-grid" id="vipSeats"></div></div>
+      <div class="deck"><div class="deck-title"><span>ชั้น 2 · ป.1</span><span>36 ที่นั่ง</span></div><div class="driver">ด้านหน้ารถ · คนขับ</div><div class="seat-grid" id="stdSeats"></div></div>
+      <div class="summary">เลือกแล้ว <strong id="seatCount">0 ที่นั่ง</strong><br>ยอดรวม <strong id="seatPrice">฿0</strong></div>
+      <button class="primary" onclick="toPassenger()">ยืนยันที่นั่ง →</button>
+    </main>
+  </div>
+
+  <div id="passenger" class="page">
+    <header class="top"><div class="topbar"><button class="back" onclick="showPage('seats')">‹ กลับ</button><span>ขั้นตอน 3 จาก 4</span></div><div class="hero"><div class="eyebrow">PASSENGER DETAILS</div><h1>ข้อมูลผู้โดยสาร</h1><p>กรอกข้อมูลเพื่อใช้ยืนยันการเดินทาง</p></div></header>
+    <main class="content">
+      <div class="booking-card">
+        <div class="inputbox"><label>ชื่อ-นามสกุล</label><input id="name" placeholder="กรอกชื่อผู้โดยสาร"></div>
+        <div class="inputbox" style="margin-top:10px"><label>เบอร์โทรศัพท์</label><input id="phone" inputmode="numeric" maxlength="10" placeholder="08X-XXX-XXXX"></div>
+        <div class="inputbox" style="margin-top:10px"><label>จุดขึ้นรถ</label><select><option>สถานีขนส่งภูเก็ต</option><option>พังงา</option><option>สุราษฎร์ธานี</option></select></div>
+        <div class="inputbox" style="margin-top:10px"><label>จุดลงรถ</label><select><option>พัทยา</option><option>ชลบุรี</option><option>ศรีราชา</option></select></div>
+      </div>
+      <div class="section-head"><h2>สรุปรายการ</h2></div><div class="summary" id="passSummary">เส้นทาง ภูเก็ต → พัทยา</div>
+      <button class="primary" onclick="confirmBooking()">ยืนยันการจอง →</button>
+      <p class="notice">การกดยืนยันในต้นแบบนี้เป็นการจำลอง ยังไม่มีการตัดเงินหรือบันทึกข้อมูลจริง</p>
+    </main>
+  </div>
+
+  <div id="ticket" class="page">
+    <header class="top"><div class="topbar"><button class="back" onclick="showPage('home')">‹ หน้าหลัก</button><span>MY BOOKING</span></div><div class="hero"><div class="eyebrow">YOUR JOURNEY</div><h1>ตั๋วโดยสารของคุณ</h1><p>เก็บหน้านี้ไว้แสดงให้เจ้าหน้าที่ก่อนขึ้นรถ</p></div></header>
+    <main class="content">
+      <div class="ticket"><div class="ticket-head"><small>SAWASDEE BUS · ROUTE 777</small><h2>ยืนยันการจองสำเร็จ</h2><small id="bookingId">Booking ID: SB-000001</small></div><div class="ticket-body">
+        <div class="ticket-route"><div><span>ต้นทาง</span><br><strong id="ticketFrom">ภูเก็ต</strong></div><span>➜</span><div style="text-align:right"><span>ปลายทาง</span><br><strong id="ticketTo">พัทยา</strong></div></div>
+        <div class="summary" id="ticketDetails">วันเดินทาง: —<br>เวลา: 15:00 น.<br>ที่นั่ง: —<br>ผู้โดยสาร: —</div><div class="qr"></div><p style="text-align:center;font-size:10px;color:#7d8b98">QR CODE ตัวอย่าง · ใช้แสดงตั๋วจำลอง</p>
+      </div></div>
+      <button class="primary" onclick="showPage('home')">กลับสู่หน้าหลัก</button>
+    </main>
+  </div>
+
+  <div id="help" class="page">
+    <header class="top"><div class="topbar"><button class="back" onclick="showPage('home')">‹ กลับ</button><span>HELP CENTER</span></div><div class="hero"><div class="eyebrow">WE ARE HERE TO HELP</div><h1>ติดต่อเรา</h1><p>ยินดีให้บริการและตอบทุกข้อสงสัย</p></div></header>
+    <main class="content">
+      <div class="trip"><h3>☎ สำนักงาน / จุดจำหน่ายตั๋ว</h3><p>ติดต่อเจ้าหน้าที่เพื่อสอบถามรอบรถและการเดินทาง</p><button class="secondary" style="margin-top:12px" onclick="alert('ต้นแบบ: เชื่อมต่อเบอร์โทรศัพท์บริษัทภายหลัง')">โทรติดต่อ</button></div>
+      <div class="trip"><h3>📍 จุดขึ้น-ลงรถ</h3><p>ตรวจสอบจุดบริการและตำแหน่งขึ้นรถตามเส้นทาง</p></div>
+      <div class="trip"><h3>💬 แชตกับเจ้าหน้าที่</h3><p>สอบถามการจอง การชำระเงิน และสัมภาระ</p><button class="secondary" style="margin-top:12px" onclick="alert('ต้นแบบ: เชื่อมต่อ LINE OA ภายหลัง')">เริ่มแชต</button></div>
+    </main>
+  </div>
+  <nav class="bottom">
+    <button class="on" data-page="home" onclick="showPage('home')"><b>⌂</b>หน้าหลัก</button>
+    <button data-page="schedule" onclick="showPage('schedule')"><b>▣</b>จองตั๋ว</button>
+    <button data-page="ticket" onclick="showPage('ticket')"><b>🎫</b>ตั๋วของฉัน</button>
+    <button data-page="help" onclick="showPage('help')"><b>☏</b>ติดต่อเรา</button>
+  </nav>
+</div>
+<script>
+let from='ภูเก็ต',to='พัทยา',tripType='VIP',selectedSeats=[];
+const price={VIP:1288,'ป.1':966};
+function showPage(id){document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));document.getElementById(id).classList.add('active');document.querySelectorAll('.bottom button').forEach(b=>b.classList.toggle('on',b.dataset.page===id));window.scrollTo(0,0)}
+function swapRoute(){[from,to]=[to,from];document.getElementById('fromText').textContent=from;document.getElementById('toText').textContent=to}
+function goSchedule(){document.getElementById('scheduleDate').textContent=from+' → '+to+' · '+(document.getElementById('travelDate').value||'เลือกวันเดินทาง');showPage('schedule')}
+function selectTrip(el,type){document.querySelectorAll('.trip').forEach(x=>x.classList.remove('selected'));el.classList.add('selected');tripType=type;selectedSeats=[];renderSeats()}
+function renderSeats(){
+ const vip=document.getElementById('vipSeats'),std=document.getElementById('stdSeats');vip.innerHTML='';std.innerHTML='';
+ const make=(id,sold)=>{let b=document.createElement('button');b.className='seat'+(sold?' sold':'');b.textContent=id;if(!sold)b.onclick=()=>toggleSeat(id,b);return b};
+ ['V1','V2','V3','V4','V5','V6'].forEach((s,i)=>vip.appendChild(make(s,[1,4].includes(i))));
+ for(let r=1;r<=8;r++){for(let c=1;c<=5;c++){if(c===3){let gap=document.createElement('span');gap.className='seat aisle';std.appendChild(gap);continue}let id=''+(r*2-1+(c>3?1:0));std.appendChild(make(''+(r*4+(c>3?0:c)),[2,5,9,14,21,27].includes(r*4+(c>3?0:c))))}}
+}
+function toggleSeat(id,btn){if(selectedSeats.includes(id)){selectedSeats=selectedSeats.filter(x=>x!==id);btn.classList.remove('active')}else{if(selectedSeats.length>=Number(document.getElementById('passengers').value[0])){alert('เลือกที่นั่งได้ไม่เกินจำนวนผู้โดยสาร');return}selectedSeats.push(id);btn.classList.add('active')}updateSeatSummary()}
+function updateSeatSummary(){document.getElementById('seatCount').textContent=selectedSeats.length+' ที่นั่ง';document.getElementById('seatPrice').textContent='฿'+(selectedSeats.length*price[tripType]).toLocaleString('en-US')}
+function toPassenger(){if(!selectedSeats.length){alert('กรุณาเลือกที่นั่งก่อน');return}document.getElementById('passSummary').innerHTML=`เส้นทาง <strong>${from} → ${to}</strong><br>ประเภท <strong>${tripType}</strong> · ที่นั่ง <strong>${selectedSeats.join(', ')}</strong><br>ยอดรวม <strong>฿${(selectedSeats.length*price[tripType]).toLocaleString('en-US')}</strong>`;showPage('passenger')}
+function confirmBooking(){let n=document.getElementById('name').value.trim(),p=document.getElementById('phone').value.trim();if(!n||!/^0\d{9}$/.test(p)){alert('กรุณากรอกชื่อและเบอร์โทรศัพท์ 10 หลักให้ถูกต้อง');return}let date=document.getElementById('travelDate').value||'รอยืนยันวันเดินทาง';document.getElementById('ticketFrom').textContent=from;document.getElementById('ticketTo').textContent=to;document.getElementById('bookingId').textContent='Booking ID: SB-'+Math.floor(100000+Math.random()*900000);document.getElementById('ticketDetails').innerHTML=`วันเดินทาง: ${date}<br>เวลา: 15:00 น.<br>ประเภท: ${tripType}<br>ที่นั่ง: ${selectedSeats.join(', ')}<br>ผู้โดยสาร: ${n}<br>ยอดรวม: ฿${(selectedSeats.length*price[tripType]).toLocaleString('en-US')}`;showPage('ticket')}
+const d=new Date();d.setDate(d.getDate()+1);document.getElementById('travelDate').value=d.toISOString().slice(0,10);document.getElementById('travelDate').min=d.toISOString().slice(0,10);renderSeats();updateSeatSummary();
+</script>
+</body></html>
