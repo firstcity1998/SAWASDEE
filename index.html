@@ -3,9 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="robots" content="noindex,nofollow">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; form-action 'none'; base-uri 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>ทดลอง · สวัสดีทั่วไทย จำกัด | จองตั๋วโดยสาร</title>
+<title>สวัสดีทั่วไทย จำกัด | จองตั๋วโดยสาร</title>
 <style>
 :root{--navy:#102b4e;--blue:#1769aa;--sky:#eaf4fb;--gold:#e8b85b;--ink:#172b42;--muted:#718096;--line:#e5edf4;--green:#169b72;--red:#df6262}
 *{box-sizing:border-box} body{margin:0;background:#e9eef3;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink)}
@@ -109,7 +108,7 @@ button:enabled,select{cursor:pointer}
 </style>
 </head>
 <body>
-<div class="shell"><div style="padding:8px 12px;background:#fff0cb;color:#704808;text-align:center;font-size:12px;font-weight:700">ระบบทดลอง · ใช้ข้อมูลสมมติเท่านั้น · ไม่บันทึกหรือส่ง LINE</div>
+<div class="shell"><div style="padding:8px;background:#fff0cb;color:#704808;text-align:center;font-size:12px">ระบบทดลอง · ใช้ข้อมูลสมมติ · ไม่บันทึกการจอง</div>
   <div id="home" class="page active">
     <header class="top">
       <div class="topbar"><div class="brand"><div class="logo">🚌</div> สวัสดีทั่วไทย จำกัด</div><span>ขั้นตอน 1 จาก 5</span></div>
@@ -635,9 +634,9 @@ function confirmBooking(){
     total:fare(tripType)*count()-rights.filter(Boolean).length*discountFor(tripType)};
   $('bookingState').textContent='ตรวจสอบก่อนยืนยัน';
   $('ticketLabel').textContent=preview?'ตั๋วจำลอง':'รอยืนยัน';
-  $('ticketNote').textContent=preview?'โหมดตัวอย่าง ไม่บันทึกและไม่ส่ง LINE':'เมื่อยืนยัน ระบบจะบันทึกการจองและส่งตั๋วเข้าแชต LINE OA โดยยังไม่ตัดเงิน';
+  $('ticketNote').textContent=preview?'เมื่อยืนยัน จะส่งตั๋วทดลองพร้อมเบอร์ 4 ตัวท้ายในชื่อคุณไปยังแชต LINE ที่เปิดลิงก์นี้ โดยไม่บันทึกการจอง':'เมื่อยืนยัน ระบบจะบันทึกการจองและส่งตั๋วเข้าแชต LINE OA โดยยังไม่ตัดเงิน';
   $('submitTicket').hidden=false;
-  $('submitTicket').textContent=preview?'ยืนยันการจอง (ทดลอง)':'ยืนยันการจอง';
+  $('submitTicket').textContent=preview?'ยืนยันการจอง · ส่งตั๋วทดลองเข้า LINE':'ยืนยันการจอง';
   $('editTicket').hidden=false;
   $('ticketNote').hidden=false;
   $('emptyTicket').hidden=true;
@@ -647,115 +646,80 @@ function confirmBooking(){
 for(const id of ['passengers','pickup','dropoff']) $(id).onchange=()=>{resetSelection();schedule()};
 updateRoute();
 </script>
+<script charset="utf-8" src="https://static.line-scdn.net/liff/edge/2/sdk.js"></script>
 <script>
 'use strict';
-async function startLine(){
-  if(preview)return;
-  $('privacyNote').textContent='เมื่อยืนยัน บริษัทจะเก็บชื่อ เบอร์โทร รายละเอียดการจองและรหัสผู้ใช้ LINE เพื่อจัดที่นั่งและส่งตั๋ว ไม่มีการตัดเงิน';
-  $('inventoryNote').textContent='ตรวจสอบกับระบบจอง';
-  const config=await fetch('/api/config',{cache:'no-store'}).then(r=>r.json());
-  if(!config.liffId) throw Error('config');
-  await new Promise((resolve,reject)=>{
-    const s=document.createElement('script');
-    s.src='https://static.line-scdn.net/liff/edge/2/sdk.js';
-    s.onload=resolve;
-    s.onerror=reject;
-    document.head.append(s);
-  });
-  await liff.init({liffId:config.liffId});
-  if(!liff.isLoggedIn()){liff.login();return false}
-  return Boolean(liff.getIDToken());
-}
-const ready=startLine().catch(()=>false);
+// GitHub Pages only. No database, OA access token, or server requests.
+const lineReady=(async()=>{
+  if(!window.liff)return false;
+  await liff.init({liffId:'2013143907-e1m7bKGq'});
+  return true;
+})().catch(()=>false);
 
-async function refreshSeats(page){
-  loading=true;
-  const main=$(page).querySelector('main');
-  main.inert=true;
-  const status=document.createElement('p');
-  status.className='summary';
-  status.textContent='กำลังตรวจสอบที่นั่ง…';
-  main.before(status);
-  main.hidden=true;
-  let error;
-  try{
-    const res=await fetch('/api/seats?'+new URLSearchParams({from,date:travelDay}),{signal:AbortSignal.timeout(10000)});
-    if(!res.ok)throw Error();
-    const taken=await res.json();
-    for(const type of Object.keys(classes)){
-      const vip=type==='VIP';
-      classes[type].sold=taken.filter(s=>s.startsWith('V')===vip).map(s=>Number(s.replace('V','')));
-    }
-    selectedSeats=selectedSeats.filter(id=>!taken.includes(id));
-    if(page==='schedule')schedule();
-    else if(free(tripType)<count())error='ที่นั่งไม่พอ กรุณาเลือกชั้นโดยสารใหม่';
-    else renderSeats();
-  }catch{error='ตรวจสอบที่นั่งไม่ได้ กรุณาลองใหม่อีกครั้ง'}
-  finally{
-    loading=false;
-    main.hidden=false;
-    main.inert=false;
-    status.remove();
-  }
-  if(error){showPage('home');alert(error)}
+function demoFlex(order){
+  const text=(text,style={})=>({type:'text',text,wrap:true,size:'sm',color:'#102B4E',...style});
+  const row=(key,value)=>({type:'box',layout:'horizontal',spacing:'md',contents:[
+    text(key,{flex:2,color:'#52677C'}),text(value,{flex:4,align:'end',weight:'bold'})
+  ]});
+  const [start,time]=routes[order.from].pickups[order.pickup];
+  const [end,eta]=routes[order.from].arrivals[order.dropoff];
+  const departure=new Date(order.date),arrivalDay=new Date(order.date);
+  if(eta<'15:00')arrivalDay.setUTCDate(arrivalDay.getUTCDate()+1);
+  const route=order.from+' → '+(order.from==='ภูเก็ต'?'พัทยา':'ภูเก็ต');
+  return {type:'flex',altText:'ตั๋วทดลอง · '+route+' · '+thaiDate.format(departure),
+    contents:{type:'bubble',
+      header:{type:'box',layout:'vertical',backgroundColor:'#104B76',spacing:'md',contents:[
+        text('สวัสดีทั่วไทย จำกัด  ·  สาย 777',{color:'#FFDE93',weight:'bold'}),
+        text(route,{color:'#FFFFFF',weight:'bold',size:'xl'}),
+        text('ตั๋วทดลอง · ยังไม่ได้จองที่นั่งจริง',{color:'#E0EFFF'})
+      ]},
+      body:{type:'box',layout:'vertical',spacing:'md',contents:[
+        row('ขึ้นรถ',start),row('เวลาออก',thaiDate.format(departure)+' · '+time+' น.'),
+        row('ลงรถ',end),row('ถึงประมาณ',thaiDate.format(arrivalDay)+' · '+eta+' น.'),
+        {type:'separator',color:'#DCE7F0'},
+        row('ชั้นโดยสาร',deckName[order.type]),row('เลขที่นั่ง',order.seats.join(', ')),
+        row('ผู้โดยสาร',order.seats.length+' คน'),row('เบอร์โทร','•••-•••-'+order.phone.slice(-4)),
+        {type:'separator',color:'#DCE7F0'},
+        row(order.pickup?'ยอดประมาณ':'ยอดสุทธิ',money(order.total)),
+        text('สำหรับทดสอบเท่านั้น ไม่มีการชำระเงิน ใช้เดินทางไม่ได้',{size:'xs',color:'#52677C'})
+      ]}
+    }};
 }
-const deliveryText={
-  accepted:'LINE รับคำขอส่งตั๋วแล้ว กรุณาตรวจแชตสวัสดีทั่วไทย จำกัด',
-  pending:'จองแล้ว ระบบจะลองส่งตั๋วเข้า LINE อีกครั้ง ไม่ต้องจองซ้ำ',
-  failed:'จองแล้ว แต่ส่งตั๋วเข้า LINE ไม่สำเร็จ กรุณาเก็บรหัสการจองและติดต่อเจ้าหน้าที่'
-};
+
 $('submitTicket').onclick=async()=>{
   if(submitting)return;
-  if(!draft){showPage('home');return}
+  if(!draft){
+    if(window.liff?.isInClient())liff.closeWindow();
+    else showPage('home');
+    return;
+  }
   const button=$('submitTicket'),note=$('ticketNote');
   submitting=true;
-  button.disabled=true;
-  $('editTicket').disabled=true;
-  button.textContent='กำลังยืนยัน…';
-  let redirect;
+  button.disabled=$('editTicket').disabled=true;
+  button.textContent='กำลังส่งตั๋ว…';
   try{
-    let result;
-    if(preview) result={id:'DEMO',delivery:'demo'};
-    else{
-      if(!await ready || !liff.getIDToken()){
-        note.textContent='กรุณาเปิดแอปใหม่ผ่าน LINE และเข้าสู่ระบบก่อนยืนยัน';
-        return;
-      }
-      const response=await fetch('/api/bookings',{
-        method:'POST',headers:{'Content-Type':'application/json',Authorization:'Bearer '+liff.getIDToken()},
-        body:JSON.stringify(draft),signal:AbortSignal.timeout(24000)
-      });
-      if(response.status===409 || response.status===410){
-        redirect=response.status===409?'schedule':'home';
-        return;
-      }
-      if(response.status===401){note.textContent='การเข้าสู่ระบบหมดอายุ กรุณาเปิดใหม่ผ่าน LINE';return}
-      if(response.status===400||response.status===412){note.textContent='ข้อมูลหรือราคาไม่ตรง กรุณาตรวจสอบการจองอีกครั้ง';return}
-      if(!response.ok)throw Error();
-      result=await response.json();
-      if(!result.id || result.total!==draft.total)throw Error();
+    if(!await lineReady || !liff.isInClient() || liff.getContext()?.type!=='utou'){
+      note.textContent='ยังไม่ได้ส่ง กรุณาเปิดลิงก์ LIFF จากแชตส่วนตัวกับสวัสดีทั่วไทยในแอป LINE';
+      return;
     }
-    $('bookingId').textContent=result.id;
-    $('bookingState').textContent=preview?'ตัวอย่างตั๋ว':'✓ จองสำเร็จ';
-    $('ticketLabel').textContent=preview?'ตั๋วจำลอง':'ยังไม่ชำระเงิน';
-    note.textContent=preview?'ไม่มีการบันทึกหรือส่งข้อความจริง':deliveryText[result.delivery];
+    await liff.sendMessages([demoFlex(draft)]);
+    $('bookingId').textContent='DEMO';
+    $('bookingState').textContent='✓ ส่งตั๋วเข้าแชตแล้ว';
+    note.textContent='ส่งตั๋วทดลองแล้ว ไม่มีการบันทึกการจอง';
     $('editTicket').hidden=true;
     $('citizenFields').replaceChildren();
     $('name').value=$('phone').value='';
     selectedSeats=[];
     rights.length=0;
     draft=null;
-  }catch{
-    note.textContent='ยังตรวจสอบผลไม่ได้ กดยืนยันซ้ำที่หน้านี้ด้วยรหัสคำขอเดิม หลีกเลี่ยงการเริ่มจองใหม่';
+  }catch(error){
+    note.textContent=String(error.code)==='403'
+      ? 'ส่งไม่ได้ กรุณาเปิดลิงก์จากแชต LINE OA อีกครั้ง และอนุญาตให้ส่งข้อความ'
+      : 'ไม่สามารถยืนยันการส่งได้ โปรดตรวจแชตก่อนลองอีกครั้ง';
   }finally{
     submitting=false;
     button.disabled=$('editTicket').disabled=false;
-    button.textContent=draft?'ยืนยันการจอง':'กลับสู่หน้าหลัก';
-    if(redirect){
-      selectedSeats=[];
-      showPage(redirect);
-      alert(redirect==='home'?'เที่ยวรถปิดรับจองแล้ว':'มีผู้จองที่นั่งนี้แล้ว กรุณาเลือกที่นั่งใหม่');
-    }
+    button.textContent=draft?'ลองส่งตั๋วอีกครั้ง':'กลับไปที่แชต LINE';
   }
 };
 
