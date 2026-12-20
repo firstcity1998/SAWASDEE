@@ -22,7 +22,33 @@
 .secondary{border:1px solid var(--line);background:white;color:var(--navy);border-radius:12px;padding:11px 14px;font-weight:700;cursor:pointer}
 .promo{background:linear-gradient(110deg,#e8f3fb,#f7fbff);border:1px solid #d9e9f5;border-radius:18px;padding:15px;display:flex;align-items:center;justify-content:space-between;margin-top:17px}.promo strong{font-size:14px}.promo p{font-size:11px;color:var(--muted);margin:4px 0 0}.promo span{font-size:30px}
 .trip{background:white;border:1px solid var(--line);border-radius:17px;padding:14px;margin-bottom:10px;cursor:pointer}.trip.selected{border:2px solid var(--blue);background:#f5faff}.trip-top{display:flex;justify-content:space-between;align-items:center}.pill{background:#e8f5ef;color:#13845f;border-radius:20px;padding:4px 9px;font-size:10px;font-weight:750}.trip h3{font-size:16px;margin:9px 0 3px}.trip p{font-size:11px;color:var(--muted);margin:0}.price{font-size:17px;font-weight:800;color:var(--navy)}.seat-legend{display:flex;gap:12px;flex-wrap:wrap;font-size:10px;color:var(--muted);margin:12px 0}.dot{display:inline-block;width:9px;height:9px;border-radius:3px;margin-right:4px;background:#dfe7ef}.dot.free{background:white;border:1px solid #9bb2c6}.dot.chosen{background:var(--blue)}.dot.sold{background:#cbd5df}
-.deck{background:white;border:1px solid var(--line);border-radius:18px;padding:14px;margin-bottom:12px}.deck-title{display:flex;justify-content:space-between;font-size:13px;font-weight:800;margin-bottom:12px}.seat-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;max-width:270px;margin:auto}.seat{height:38px;border:1px solid #b9cad8;border-radius:9px 9px 6px 6px;background:white;color:#36536d;font-size:11px;font-weight:750;cursor:pointer}.seat.aisle{visibility:hidden}.seat.sold{background:#d9e0e7;border-color:#d9e0e7;color:#82909d;cursor:not-allowed}.seat.active{background:var(--blue);border-color:var(--blue);color:white}.driver{font-size:10px;color:#8293a3;text-align:right;margin-bottom:9px}
+.deck{background:white;border:1px solid var(--line);border-radius:18px;padding:14px;margin-bottom:12px}
+.deck-title,.bus-front{display:flex;align-items:center;justify-content:space-between;font-size:13px;font-weight:800}
+.deck-title span:last-child{color:var(--blue);font-weight:600}
+.seat-legend{justify-content:center;font-size:12px;color:#52667c;gap:20px;margin:0 0 14px}
+.dot{width:12px;height:12px;vertical-align:-1px}
+.cabin-map{max-width:324px;margin:12px auto 0;padding:10px;border:2px solid #d8e4ef;border-radius:32px 32px 14px 14px;background:#f8fbfe}
+.bus-front{justify-content:center;gap:8px;color:#46617d;font-size:12px;margin-bottom:6px}
+.bus-front:before,.bus-front:after{content:"";height:3px;width:20%;border-radius:4px;background:#cddfeb}
+.tv{display:flex;align-items:center;justify-content:center;gap:5px;width:65px;margin:0 auto 10px;background:var(--navy);color:white;font:bold 11px/20px system-ui;border-radius:6px}
+.tv:before{content:"";width:13px;height:8px;border:1.5px solid currentColor;border-radius:2px}
+.seat-grid{display:grid;grid-template-columns:1fr 1fr 14% 1fr 1fr;grid-template-rows:repeat(20,20px);gap:7px 6px}
+.seat{position:relative;min-width:0;padding:0 0 4px;border:1.5px solid #91acc5;border-radius:11px 11px 8px 8px;background:white;color:#20496d;font:750 15px system-ui;box-shadow:inset 0 -5px #d9e7f3,0 2px 2px #173c6110}
+.seat:before,.seat:after{content:"";position:absolute;bottom:7px;width:4px;height:46%;border-radius:4px;background:#bfd3e5}
+.seat:before{left:2px}.seat:after{right:2px}
+.seat.sold{background:#e1e7ee;border-color:#d1dae4;color:#657385;box-shadow:inset 0 -5px #cbd5df;cursor:not-allowed}
+.seat.sold:before,.seat.sold:after{background:#c7d1db}
+.seat.active{background:var(--blue);border-color:#105896;color:white;box-shadow:inset 0 -5px #104e83}
+.seat.active:before,.seat.active:after{background:#73b8ea}
+.seat:focus-visible{outline:3px solid #ea9222;outline-offset:1px}
+.aisle{grid-area:1/3/-1/4;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:9px;color:#536f89;font-size:11px;border-radius:12px;background:#eaf2f9}
+.aisle:before,.aisle:after{content:"";flex:1;border-left:1px dashed #abc2d6;margin:8px 0}
+.aisle span{writing-mode:vertical-rl;transform:rotate(180deg);font-weight:600}
+.stairs{grid-area:11/1/14/3;display:grid;justify-items:center;align-content:center;color:#335878;font-size:11px;font-weight:650;line-height:1.3}
+.stairs .tv{margin-bottom:5px}
+.stairs svg{width:30px;height:23px;margin-bottom:2px}
+.bus-rear{text-align:center;font-size:11px;color:#607891;margin-top:9px}
+@media(max-width:360px){#seats .content{padding-inline:10px}.deck{padding:10px}.cabin-map{padding-inline:7px}.seat-grid{column-gap:4px}}
 .summary{background:#f2f7fb;border-radius:14px;padding:13px;font-size:12px;line-height:1.8}.summary strong{color:var(--navy)}
 
 #ticket .top{padding:18px 20px 34px;border-radius:0}
@@ -101,14 +127,15 @@
 button:enabled,select{cursor:pointer}
 .inputbox{min-width:0}
 .inputbox select:focus-visible,.inputbox input:focus-visible{outline:2px solid var(--blue)}
-#vipSeats{grid-template-columns:repeat(4,1fr)}
+#vipSeats{grid-template-columns:1fr 16% 1fr 1fr;grid-template-rows:repeat(4,26px);row-gap:10px}
+#vipSeats .aisle{grid-column:2}
 .summary{white-space:pre-line;overflow-wrap:anywhere}
 #types button:disabled{opacity:.55}
 #schedule button.trip{width:100%;text-align:left;color:inherit;font:inherit}
 </style>
 </head>
 <body>
-<div class="shell"><div style="padding:8px;background:#fff0cb;color:#704808;text-align:center;font-size:12px">ระบบทดลอง · ใช้ข้อมูลสมมติ · ไม่บันทึกการจอง</div>
+<div class="shell"><div id="modeNote" role="status" style="padding:8px;background:#fff0cb;color:#704808;text-align:center;font-size:12px">ระบบทดลอง · ใช้ข้อมูลสมมติ · ไม่บันทึกการจอง</div>
   <div id="home" class="page active">
     <header class="top">
       <div class="topbar"><div class="brand"><div class="logo">🚌</div> สวัสดีทั่วไทย จำกัด</div><span>ขั้นตอน 1 จาก 5</span></div>
@@ -161,8 +188,24 @@ button:enabled,select{cursor:pointer}
     <header class="top"><div class="topbar"><button class="back" onclick="showPage('schedule')">‹ กลับ</button><span>ขั้นตอน 3 จาก 5</span></div><div class="hero"><div class="eyebrow">PICK YOUR SEAT</div><h1>เลือกที่นั่งของคุณ</h1><p id="seatInfo">แตะที่นั่งว่างเพื่อเลือกได้เลย</p></div></header>
     <main class="content">
       <div class="seat-legend"><span><i class="dot free"></i>ว่าง</span><span><i class="dot chosen"></i>ที่เลือก</span><span><i class="dot sold"></i>ไม่ว่าง</span></div>
-      <div class="deck"><div class="deck-title"><span>ชั้นล่าง · VIP</span><span>6 ที่นั่ง</span></div><div class="driver">ด้านหน้ารถ · คนขับ</div><div class="seat-grid" id="vipSeats"></div></div>
-      <div class="deck"><div class="deck-title"><span>ชั้นบน · ป.1 (เบาะธรรมดา)</span><span>36 ที่นั่ง</span></div><div class="driver">ด้านหน้ารถ · คนขับ</div><div class="seat-grid" id="stdSeats"></div></div>
+      <div class="deck"><div class="deck-title"><span>ชั้นล่าง · VIP</span><span>6 ที่นั่ง</span></div>
+        <div class="cabin-map"><div class="bus-front">↑ หน้ารถ</div><div class="tv">TV</div>
+          <div class="seat-grid" id="vipSeats"><div class="aisle"><span>ทางเดิน</span></div></div>
+          <div class="bus-rear">ท้ายรถ</div>
+        </div>
+      </div>
+      <div class="deck"><div class="deck-title"><span>ชั้นบน · ป.1 (เบาะธรรมดา)</span><span>36 ที่นั่ง</span></div>
+        <div class="cabin-map"><div class="bus-front">↑ หน้ารถ</div><div class="tv">TV</div>
+          <div class="seat-grid" id="stdSeats">
+            <div class="aisle"><span>ทางเดิน</span></div>
+            <div class="stairs"><div class="tv">TV</div>
+              <svg viewBox="0 0 32 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 22h7v-6h7v-6h7V4h7M14 2 4 12m0-7v7h7"/></svg>
+              บันไดลงชั้นล่าง
+            </div>
+          </div>
+          <div class="bus-rear">ท้ายรถ</div>
+        </div>
+      </div>
       <div class="summary">เลือกแล้ว <strong id="seatCount">0 ที่นั่ง</strong><br>ยอดรวม <strong id="seatPrice">฿0</strong></div>
       <button class="primary" onclick="toPassenger()">ยืนยันที่นั่ง →</button>
     </main>
@@ -329,8 +372,18 @@ const iso=d=>d.toISOString().slice(0,10);
 const money=n=>'฿'+n.toLocaleString('en-US');
 const count=()=>Number($('passengers').value);
 const arrival=()=>routes[from].arrivals[$('dropoff').selectedIndex];
-const fare=type=>(arrival()[2] || full)[classes[type].index];
-const preview=true;
+const preview=!(['localhost','127.0.0.1','[::1]'].includes(location.hostname) && location.pathname.startsWith('/sawasdee777/'));
+if(location.protocol==='file:'){
+  const link=document.createElement('a');
+  link.href='http://127.0.0.1/sawasdee777/';
+  link.textContent='เปิดระบบจองที่เชื่อมฐานข้อมูลในเครื่อง →';
+  link.style.cssText='display:block;color:#104b76;padding:8px;font-size:14px;font-weight:700';
+  $('modeNote').textContent='ไฟล์ตัวอย่างนี้ไม่บันทึกการจอง';
+  $('modeNote').append(link);
+}
+const fare=type=>preview?(arrival()[2] || full)[classes[type].index]:Number(currentFare(type).amount);
+const datesFor=origin=>preview?availableDays(origin):catalog.trips.filter(t=>t.origin===origin).map(t=>t.day);
+const reduction=(type,list)=>list.reduce((sum,right)=>sum+(!right?0:preview?discountFor(type):localDiscount(type,right)),0);
 const free=type=>classes[type].capacity-classes[type].sold.length;
 let draft=null, submitting=false, loading=false;
 
@@ -342,11 +395,20 @@ function updateRoute(){
   calendar();
 }
 $('swapRoute').onclick=()=>{
+  if(loading || submitting)return;
   [from,to]=[to,from];
   updateRoute();
 };
 function calendar(preferred=travelDay.slice(0,7)){
-  const dates=availableDays(from);
+  const dates=datesFor(from);
+  if(!dates.length){
+    travelDay='';
+    $('days').replaceChildren();
+    $('month').textContent='ไม่มีเที่ยวเปิดจอง';
+    $('travelDate').textContent=$('rule').textContent='';
+    $('prev').disabled=$('next').disabled=true;
+    return;
+  }
   if(!dates.includes(travelDay)){
     travelDay=dates[0];
     selectedSeats=[];
@@ -389,7 +451,7 @@ function calendar(preferred=travelDay.slice(0,7)){
 function stops(){
   const {pickups,arrivals}=routes[from];
   $('pickup').replaceChildren(...pickups.map(([name,time])=>new Option(name+' · '+time)));
-  $('dropoff').replaceChildren(...arrivals.map(([name,time])=>new Option(name+' · '+time+(time<'15:00'?' (+1 วัน)':''))));
+  $('dropoff').replaceChildren(...arrivals.map(([name,time,,,offset])=>new Option(name+' · '+time+((offset??Number(time<'15:00'))?' (+1 วัน)':''))));
   $('dropoff').selectedIndex=arrivals.length-1;
   resetSelection();
 }
@@ -400,7 +462,7 @@ function resetSelection(){
 }
 function goSchedule(){showPage('schedule')}
 function validTrip(){
-  if(availableDays(from).includes(travelDay)) return true;
+  if(datesFor(from).includes(travelDay)) return true;
   showPage('home');
   alert('รอบนี้ไม่เปิดให้จองแล้ว กรุณาเลือกวันเดินทางอีกครั้ง');
   return false;
@@ -418,8 +480,11 @@ function showPage(id){
   if(id!=='passenger' && !(id==='ticket' && draft)) $('citizenFields').replaceChildren();
   if(id==='schedule' || id==='seats'){
     if(preview) id==='schedule'?schedule():renderSeats();
-    else refreshSeats(id);
+    else return refreshSeats(id);
   }
+  displayPage(id);
+}
+function displayPage(id){
   document.querySelectorAll('.page').forEach(p=>p.classList.toggle('active',p.id===id));
   document.querySelectorAll('.bottom button').forEach(b=>b.classList.toggle('on',b.dataset.page===(['seats','passenger'].includes(id)?'schedule':id)));
   window.scrollTo(0,0);
@@ -428,13 +493,16 @@ function tripDetails(){
   const [start,time]=routes[from].pickups[$('pickup').selectedIndex];
   const [end,eta]=arrival();
   const day=new Date(travelDay);
-  if(eta<'15:00') day.setUTCDate(day.getUTCDate()+1);
+  day.setUTCDate(day.getUTCDate()+(preview?Number(eta<'15:00'):arrival()[4]));
   return {start,time,end,eta,day};
+}
+function estimatedFare(){
+  return preview ? $('pickup').selectedIndex!==0 : Boolean(currentFare(tripType)?.is_estimate);
 }
 function journey(){
   const {start,time,end,eta,day}=tripDetails();
   return 'ขึ้น '+start+' · '+thaiDate.format(new Date(travelDay))+' '+time+' น.\nลง '+end+' · '+thaiDate.format(day)+' '+eta+' น.'+
-    ($('pickup').selectedIndex?'\nราคาประมาณจากต้นทาง':'');
+    (estimatedFare()?'\nราคาประมาณจากต้นทาง':'');
 }
 const deckName={'ป.1':'ชั้นบน · ป.1',VIP:'ชั้นล่าง · VIP'};
 function schedule(){
@@ -461,8 +529,10 @@ function schedule(){
 }
 
 const rights=[];
+const passengerGenders=[];
 function renderBenefits(){
   rights.length=count();
+  passengerGenders.length=count();
   const fields=$('benefitFields');
   fields.replaceChildren();
   for(let i=0;i<count();i++){
@@ -487,8 +557,8 @@ function renderBenefits(){
 }
 function renderPrice(target,type=tripType,quantity=count(),start=0){
   const original=fare(type)*quantity;
-  const eligible=rights.slice(start,start+quantity).filter(Boolean).length;
-  const net=original-eligible*discountFor(type);
+  const eligible=reduction(type,rights.slice(start,start+quantity));
+  const net=original-eligible;
   target.textContent=money(original);
   if(!eligible) return;
   const old=document.createElement('del');
@@ -515,21 +585,24 @@ function updatePrices(){
   renderPrice($('bookingTotal'));
 }
 function renderSeats(){
-  $('seatInfo').textContent=deckName[tripType]+' · เลือก '+count()+' ที่นั่ง';
+  $('seatInfo').textContent='สาย 777 · '+from+' → '+to+' · เลือก '+count()+' ที่นั่ง';
   const {capacity,columns,sold}=classes[tripType];
   const grid=$(tripType==='VIP'?'vipSeats':'stdSeats');
   document.querySelectorAll('.deck').forEach(deck=>deck.hidden=!deck.contains(grid));
-  grid.replaceChildren();
+  grid.querySelectorAll('button').forEach(b=>b.remove());
   for(let i=1;i<=capacity;i++){
-    if((i-1)%columns===columns-2){
-      const gap=document.createElement('span');
-      gap.className='seat aisle';
-      grid.append(gap);
-    }
     const id=(tripType==='VIP'?'V':'')+i;
     const b=document.createElement('button');
+    // Half-row tracks leave room for the stairs and stagger the rear pairs.
+    const oppositeStairs=tripType!=='VIP' && i>=21 && i<=24;
+    const side=oppositeStairs?4+(i-21)%2:(columns===3?[1,3,4]:[1,2,4,5])[(i-1)%columns];
+    let start=1+2*Math.floor((i-1)/columns);
+    if(oppositeStairs) start=11+2*Math.floor((i-21)/2);
+    if(i>=25) start=14+Math.floor((i-25)/2);
+    b.style.gridArea=start+' / '+side+' / span 2 / span 1';
     b.textContent=id;
     b.disabled=sold.includes(i);
+    b.setAttribute('aria-label','ที่นั่ง '+id+(b.disabled?' ไม่ว่าง':''));
     b.className='seat'+(b.disabled?' sold':'');
     function sync(){
       b.classList.toggle('active',selectedSeats.includes(id));
@@ -580,8 +653,20 @@ function renderCitizenFields(){
   citizen.pattern='[0-9]{13}';
   citizen.maxLength=13;
   for(let i=0;i<count();i++){
+    const person='ผู้โดยสารคนที่ '+(i+1);
+    const row=document.createElement('div');
+    row.className='inputbox';
+    const label=document.createElement('label');
+    const select=document.createElement('select');
+    select.id=label.htmlFor='passengerGender'+i;
+    label.textContent='เพศ'+person+' · ที่นั่ง '+selectedSeats[i];
+    select.add(new Option('ไม่ประสงค์ระบุ',''));
+    for(const gender of ['ชาย','หญิง','อื่น ๆ']) select.add(new Option(gender,gender));
+    select.value=passengerGenders[i] || '';
+    select.onchange=()=>{passengerGenders[i]=select.value};
+    row.append(label,select);
+    fields.append(row);
     if(rights[i]){
-      const person='ผู้โดยสารคนที่ '+(i+1);
       addField('benefitCard'+i,person+' · เลขบัตรผู้ใช้สิทธิพิเศษ ('+rights[i]+')','กรอกเลขบัตรตามเอกสารสิทธิ์');
     }
   }
@@ -624,33 +709,51 @@ function confirmBooking(){
   $('ticketCount').textContent='ผู้โดยสาร '+count()+' คน';
   $('ticketDeck').textContent=deckName[tripType];
   $('bookingId').textContent='รอยืนยัน';
-  $('ticketFareLabel').textContent=$('pickup').selectedIndex?'ยอดรวมโดยประมาณ':'ยอดสุทธิ';
+  $('ticketFareLabel').textContent=estimatedFare()?'ยอดรวมโดยประมาณ':'ยอดสุทธิ';
   renderPrice($('ticketPrice'));
   $('ticketContact').textContent=name;
   $('ticketPhone').textContent='•••-•••-'+$('phone').value.trim().slice(-4);
   draft={requestId:crypto.randomUUID(),from,date:travelDay,type:tripType,
     pickup:$('pickup').selectedIndex,dropoff:$('dropoff').selectedIndex,
-    seats:[...selectedSeats],rights:Array.from(rights,v=>v||''),name,phone:$('phone').value.trim(),
-    total:fare(tripType)*count()-rights.filter(Boolean).length*discountFor(tripType)};
+    seats:[...selectedSeats],rights:Array.from(rights,v=>v||''),
+    genders:Array.from(passengerGenders,v=>v||''),name,phone:$('phone').value.trim(),
+    total:fare(tripType)*count()-reduction(tripType,rights)};
+  if(!preview) Object.assign(draft,{trip:currentTrip().id,pickup:pickupId(),dropoff:dropoffId()});
   $('bookingState').textContent='ตรวจสอบก่อนยืนยัน';
   $('ticketLabel').textContent=preview?'ตั๋วจำลอง':'รอยืนยัน';
-  $('ticketNote').textContent=preview?'เมื่อยืนยัน จะส่งตั๋วทดลองพร้อมเบอร์ 4 ตัวท้ายในชื่อคุณไปยังแชต LINE ที่เปิดลิงก์นี้ โดยไม่บันทึกการจอง':'เมื่อยืนยัน ระบบจะบันทึกการจองและส่งตั๋วเข้าแชต LINE OA โดยยังไม่ตัดเงิน';
+  $('ticketNote').textContent=preview?'เมื่อยืนยัน จะส่งตั๋วทดลองพร้อมเบอร์ 4 ตัวท้ายในชื่อคุณไปยังแชต LINE ที่เปิดลิงก์นี้ โดยไม่บันทึกการจอง':'บันทึกและกันที่นั่งในเครื่องนี้เท่านั้น ยังไม่ตัดเงินหรือส่ง LINE';
   $('submitTicket').hidden=false;
   $('submitTicket').textContent=preview?'ยืนยันการจอง · ส่งตั๋วทดลองเข้า LINE':'ยืนยันการจอง';
   $('editTicket').hidden=false;
+  $('editTicket').textContent='แก้ไขข้อมูล';
+  $('editTicket').onclick=()=>showPage('passenger');
   $('ticketNote').hidden=false;
   $('emptyTicket').hidden=true;
   document.querySelector('.ticket').hidden=false;
   showPage('ticket');
 }
 for(const id of ['passengers','pickup','dropoff']) $(id).onchange=()=>{resetSelection();schedule()};
-updateRoute();
+if(preview) updateRoute();
+else {
+  loading=true;
+  $('modeNote').textContent='กำลังเชื่อมต่อ XAMPP…';
+  const script=document.createElement('script');
+  script.src='local.js';
+  script.onerror=()=>$('modeNote').textContent='โหลด local.js ไม่สำเร็จ';
+  document.head.append(script);
+}
 </script>
-<script charset="utf-8" src="https://static.line-scdn.net/liff/edge/2/sdk.js"></script>
 <script>
 'use strict';
-// GitHub Pages only. No database, OA access token, or server requests.
 const lineReady=(async()=>{
+  if(!preview || location.protocol==='file:')return false;
+  await new Promise((resolve,reject)=>{
+    const sdk=document.createElement('script');
+    sdk.onload=resolve;
+    sdk.onerror=reject;
+    sdk.src='https://static.line-scdn.net/liff/edge/2/sdk.js';
+    document.head.append(sdk);
+  });
   if(!window.liff)return false;
   await liff.init({liffId:'2013143907-e1m7bKGq'});
   return true;
@@ -688,6 +791,7 @@ function demoFlex(order){
 
 $('submitTicket').onclick=async()=>{
   if(submitting)return;
+  if(!preview)return saveLocal();
   if(!draft){
     if(window.liff?.isInClient())liff.closeWindow();
     else showPage('home');
@@ -711,6 +815,7 @@ $('submitTicket').onclick=async()=>{
     $('name').value=$('phone').value='';
     selectedSeats=[];
     rights.length=0;
+    passengerGenders.length=0;
     draft=null;
   }catch(error){
     note.textContent=String(error.code)==='403'
