@@ -85,6 +85,7 @@
 .stub .oldFare{font-size:13px}
 .stub .ticket-line>div:last-child{text-align:right;margin-left:auto}
 #ticket .notice{text-align:center}
+#paymentDeadline{margin:0;padding:12px 18px;background:#eaf4fb;line-height:1.6;font-weight:600}
 .page{display:none}.page.active{display:block}.back{border:0;background:transparent;color:white;font-size:13px;padding:0;cursor:pointer}.subhead{display:flex;align-items:center;gap:12px;margin-bottom:16px}.subhead h2{font-size:19px;margin:0}.subhead p{font-size:11px;color:var(--muted);margin:3px 0 0}
 .bottom{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:min(100%,430px);height:72px;background:#fff;border-top:1px solid var(--line);display:flex;justify-content:space-around;align-items:center;z-index:5}.bottom button{border:0;background:none;color:#8795a4;font-size:10px;display:grid;gap:4px;justify-items:center;cursor:pointer}.bottom button b{font-size:20px}.bottom button.on{color:var(--blue);font-weight:800}
 .notice{font-size:11px;color:var(--muted);line-height:1.5;margin:10px 2px}.hide{display:none!important}
@@ -300,6 +301,7 @@ html[lang=en] .inputbox select{width:100%;max-width:100%}
             <div><small id="ticketFareLabel"></small><strong id="ticketPrice"></strong></div>
           </div>
         </div>
+        <p id="paymentDeadline"></p>
       </article>
       <p class="notice" id="ticketNote" role="status" hidden></p>
       <button class="primary" id="submitTicket" hidden>ยืนยันการจอง</button>
@@ -572,7 +574,7 @@ const translations={
   "ยอดสุทธิ": "Total fare",
   "ตรวจสอบก่อนยืนยัน": "Review your booking",
   "ตั๋วจำลอง": "Demo ticket",
-  "เมื่อยืนยัน จะส่งตั๋วทดลองพร้อมเบอร์ 4 ตัวท้ายในชื่อคุณไปยังแชต LINE ที่เปิดลิงก์นี้ โดยไม่บันทึกการจอง": "Confirm to send a demo ticket with the last four digits of your phone number to this LINE chat on your behalf. No booking will be saved.",
+  "ตั๋วทดลองและข้อมูลบัญชีจะถูกส่งในชื่อคุณไปยังแชต LINE ที่เปิดลิงก์นี้ ตั๋วจะแสดงเบอร์ 4 ตัวท้าย ระบบไม่บันทึกการจอง กรุณาอย่าโอนเงิน": "The demo ticket and bank details will be sent on your behalf to this LINE chat. The ticket shows the last four digits of your phone number. No booking will be saved. Do not transfer money.",
   "บันทึกและกันที่นั่งในเครื่องนี้เท่านั้น ยังไม่ตัดเงินหรือส่ง LINE": "Your seats will be held on this device only. No payment or LINE message will be sent.",
   "ยืนยันการจอง · ส่งตั๋วทดลองเข้า LINE": "Confirm · Send demo ticket to LINE",
   "กำลังเชื่อมต่อ XAMPP…": "Connecting to XAMPP…",
@@ -580,7 +582,7 @@ const translations={
   "กำลังส่งตั๋ว…": "Sending ticket…",
   "ยังไม่ได้ส่ง กรุณาเปิดลิงก์ LIFF จากแชตส่วนตัวกับสวัสดีทั่วไทยในแอป LINE": "Ticket not sent. Open the LIFF link from your private chat with Sawasdee All Thai in LINE.",
   "✓ ส่งตั๋วเข้าแชตแล้ว": "✓ Ticket sent to chat",
-  "ส่งตั๋วทดลองแล้ว ไม่มีการบันทึกการจอง": "Demo ticket sent. No booking was saved.",
+  "ส่งตั๋วทดลองและข้อมูลบัญชีแล้ว ไม่มีการบันทึกการจอง กรุณาอย่าโอนเงิน": "Demo ticket and bank details sent. No booking was saved. Do not transfer money.",
   "ส่งไม่ได้ กรุณาเปิดลิงก์จากแชต LINE OA อีกครั้ง และอนุญาตให้ส่งข้อความ": "Reopen the link from the LINE official account chat and allow messages.",
   "ไม่สามารถยืนยันการส่งได้ โปรดตรวจแชตก่อนลองอีกครั้ง": "Delivery could not be confirmed. Check your chat before retrying.",
   "ลองส่งตั๋วอีกครั้ง": "Retry sending",
@@ -1072,7 +1074,7 @@ function confirmBooking(){
     benefitCards:draft.rights.map((right,i)=>right?$('benefitCard'+i).value.trim():'')});
   put($('bookingState'),'ตรวจสอบก่อนยืนยัน');
   put($('ticketLabel'),preview?'ตั๋วจำลอง':'รอยืนยัน');
-  put($('ticketNote'),preview?'เมื่อยืนยัน จะส่งตั๋วทดลองพร้อมเบอร์ 4 ตัวท้ายในชื่อคุณไปยังแชต LINE ที่เปิดลิงก์นี้ โดยไม่บันทึกการจอง':'บันทึกและกันที่นั่งในเครื่องนี้เท่านั้น ยังไม่ตัดเงินหรือส่ง LINE');
+  put($('ticketNote'),preview?'ตั๋วทดลองและข้อมูลบัญชีจะถูกส่งในชื่อคุณไปยังแชต LINE ที่เปิดลิงก์นี้ ตั๋วจะแสดงเบอร์ 4 ตัวท้าย ระบบไม่บันทึกการจอง กรุณาอย่าโอนเงิน':'บันทึกและกันที่นั่งในเครื่องนี้เท่านั้น ยังไม่ตัดเงินหรือส่ง LINE');
   $('submitTicket').hidden=false;
   put($('submitTicket'),preview?'ยืนยันการจอง · ส่งตั๋วทดลองเข้า LINE':'ยืนยันการจอง');
   $('editTicket').hidden=false;
@@ -1141,6 +1143,28 @@ function demoFlex(order){
     }};
 }
 
+const paymentDeadline=[
+  'สำหรับการจองจริง กรุณาโอนเงินหรือชำระที่เคาน์เตอร์ภายในเวลา 14.30 น. ของวันรถออกจากต้นทาง',
+  'For actual bookings, please pay by bank transfer or at the ticket counter by 2:30 PM (Thailand time) on the day the bus departs from its origin.'
+];
+put($('paymentDeadline'),...paymentDeadline);
+
+function demoBankMessage(){
+  return {
+    type:'text',
+    text:[
+      tr('ข้อมูลบัญชีธนาคาร','Bank transfer details'),
+      tr('ธนาคารกสิกรไทย','Kasikornbank (KBank)'),
+      tr('เลขบัญชี','Account number')+' 344-248968-7',
+      tr('ชื่อบัญชี','Account name')+' ชรินทร์ แซ่เขา',
+      '',
+      tr(...paymentDeadline),
+      '',
+      tr('ตั๋วทดลองนี้ไม่ต้องชำระเงิน','Do not pay for this demo ticket.')
+    ].join('\n')
+  };
+}
+
 $('submitTicket').onclick=async()=>{
   if(submitting)return;
   if(!preview)return saveLocal();
@@ -1158,10 +1182,10 @@ $('submitTicket').onclick=async()=>{
       put(note,'ยังไม่ได้ส่ง กรุณาเปิดลิงก์ LIFF จากแชตส่วนตัวกับสวัสดีทั่วไทยในแอป LINE');
       return;
     }
-    await liff.sendMessages([demoFlex(draft)]);
+    await liff.sendMessages([demoFlex(draft),demoBankMessage()]);
     $('bookingId').textContent='DEMO';
     put($('bookingState'),'✓ ส่งตั๋วเข้าแชตแล้ว');
-    put(note,'ส่งตั๋วทดลองแล้ว ไม่มีการบันทึกการจอง');
+    put(note,'ส่งตั๋วทดลองและข้อมูลบัญชีแล้ว ไม่มีการบันทึกการจอง กรุณาอย่าโอนเงิน');
     $('editTicket').hidden=true;
     $('citizenFields').replaceChildren();
     $('name').value=$('phone').value='';
